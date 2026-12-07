@@ -1,0 +1,134 @@
+/*
+ * Rofi launcher: wallpaper card on the left, search + app list on the right.
+ * Tuned for a 2560x1440 monitor.
+ *
+ * To resize: change window width/height and the font below.
+ * If you change the window height or the img padding, keep the wallpaper
+ * crop in rofi-launch / wppicker.sh at (2 x card width) x (2 x card height),
+ * currently 840x1016.
+ *
+ * The left card shows ~/.cache/rofi-wall.png. It is generated from the current
+ * wallpaper by ~/.local/bin/rofi-launch (and by wppicker.sh).
+ */
+
+configuration {
+    modi:                "drun";
+    show-icons:          true;
+    icon-theme:          "breeze-dark";
+    matching:            "fuzzy";
+    sort:                true;
+    cycle:               true;
+    font:                "JetBrainsMono Nerd Font 14";
+    drun-display-format: "{name}";
+    drun-match-fields:   "name,generic,exec,categories,keywords";
+    hover-select:        true;
+    me-select-entry:     "MouseSecondary";
+    me-accept-entry:     "MousePrimary";
+}
+
+@theme "~/.cache/wal/colors-rofi-dark"
+
+/* ── Shared colors ── */
+* {
+    background-color: transparent;
+    text-color:       @foreground;
+
+    accent:     @selected-normal-background;
+    muted:      rgba(242, 233, 244, 0.60);
+    bg-window:  rgba(15, 15, 22, 0.38);
+    bg-input:   rgba(255, 255, 255, 0.06);
+    sel-bg:     rgba(255, 255, 255, 0.10);
+    edge:       rgba(255, 255, 255, 0.10);
+}
+
+/* ── Layout ── */
+window {
+    transparency:     "real";
+    location:         center;
+    width:            1000px;
+    height:           560px;
+    padding:          26px;
+    border:           1px solid;
+    border-color:     @edge;
+    border-radius:    32px;
+    background-color: @bg-window;
+    children:         [ mainbox ];
+}
+
+mainbox {
+    orientation: horizontal;
+    spacing:     26px;
+    children:    [ img, listbox ];
+}
+
+/* Left: wallpaper card. Width comes from the horizontal padding (210 x 2 = 420px);
+   the height fills the window. */
+img {
+    expand:           false;
+    padding:          0px 210px;
+    border:           1px solid;
+    border-color:     @edge;
+    border-radius:    21px;
+    background-image: url("~/.cache/rofi-wall.png", height);
+}
+
+/* Right: search box + results */
+listbox {
+    expand:   true;
+    spacing:  13px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          13px 18px;
+    border-radius:    18px;
+    background-color: @bg-input;
+    children:         [ entry ];
+}
+
+entry {
+    placeholder:       "Search…";
+    placeholder-color: @muted;
+    cursor:            text;
+    vertical-align:    0.5;
+}
+
+listview {
+    lines:        6;
+    spacing:      5px;
+    scrollbar:    false;
+    fixed-height: false;
+}
+
+/* ── List entries ── */
+element {
+    padding:       15px 18px;
+    spacing:       16px;
+    border:        1px solid;
+    border-color:  transparent;
+    border-radius: 18px;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    text-color: @muted;
+}
+
+element selected.normal {
+    background-color: @sel-bg;
+    text-color:       @foreground;
+    border-color:     @edge;
+}
+
+element-icon {
+    size:           36px;
+    vertical-align: 0.5;
+    cursor:         inherit;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+    cursor:         inherit;
+}
